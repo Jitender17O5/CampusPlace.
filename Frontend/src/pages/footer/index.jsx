@@ -2,6 +2,8 @@
 import { useState } from "react";
 import { Container, Row, Col, Button, Form } from "react-bootstrap";
 import { Link } from "react-router-dom";
+import { toast } from "react-toastify";
+import { subscribeNewsletter } from "../../Api/postApi";
 
 import {
   BsLinkedin,
@@ -18,11 +20,30 @@ import "./index.css";
 export const Footer = () => {
   const [email, setEmail] = useState("");
 
-  const handleSubscribe = (e) => {
+  const [isSubscribing, setIsSubscribing] = useState(false);
+
+  const handleSubscribe = async (e) => {
     e.preventDefault();
 
-    // Newsletter backend API will be connected here.
-    // Do not clear the email until subscription succeeds.
+    if (isSubscribing) return;
+
+    try {
+      setIsSubscribing(true);
+
+      const response = await subscribeNewsletter(email.trim());
+
+      if (response.data.success) {
+        toast.success(response.data.message);
+        setEmail("");
+      }
+    } catch (error) {
+      toast.error(
+        error.response?.data?.message ||
+        "Subscription failed. Please try again."
+      );
+    } finally {
+      setIsSubscribing(false);
+    }
   };
 
   return (
@@ -214,9 +235,10 @@ export const Footer = () => {
                 <Button
                   type="submit"
                   className="footer-subscribe-btn"
+                  disabled={isSubscribing}
                 >
-                  Subscribe Now
-                  <FaArrowRight />
+                  {isSubscribing ? "Subscribing..." : "Subscribe Now"}
+                  {!isSubscribing && <FaArrowRight />}
                 </Button>
               </Form>
 

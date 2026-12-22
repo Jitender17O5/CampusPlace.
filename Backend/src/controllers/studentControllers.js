@@ -11,7 +11,8 @@ const {
 } = require("../utils/otpSecurity");
 
 const {
-  sendVerificationEmail
+  sendVerificationEmail,
+  sendStudentWelcomeEmail
 } = require("../services/emailService");
 
 const OTP_EXPIRY_MS = 5 * 60 * 1000;
@@ -305,6 +306,19 @@ const verifyStudentEmail = async (req, res) => {
         _id: pending._id
       });
 
+      // Send student welcome email
+      try {
+        await sendStudentWelcomeEmail(student);
+        console.log(
+          "Student welcome email sent:",
+          student.collegeEmail
+        );
+      } catch (emailError) {
+        console.error(
+          "Student welcome email failed:",
+          emailError
+        );
+      }
       return res.status(201).json({
         success: true,
         message: "Email verified. Student registered successfully",
@@ -485,8 +499,8 @@ const login = async (req, res) => {
     }
 
     const student = await Student.findOne({
-  collegeEmail: email.trim().toLowerCase()
-}).select("+password");
+      collegeEmail: email.trim().toLowerCase()
+    }).select("+password");
     // Check if the student account has been deleted
     if (student?.isDeleted === true) {
       return res.status(403).json({

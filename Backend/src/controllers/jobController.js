@@ -81,10 +81,10 @@ const createJob = async (req, res) => {
       requirements: requirements || "",
     });
 
-    
+
     // ================= NEWSLETTER NOTIFICATION =================
 
-    
+
     // ================= JOB EMAIL NOTIFICATIONS =================
 
     try {
@@ -100,6 +100,8 @@ const createJob = async (req, res) => {
       })
         .select("collegeEmail")
         .lean();
+      console.log("NEWSLETTER SUBSCRIBERS:", subscribers);
+      console.log("REGISTERED STUDENTS:", students);
 
       // 3. Combine emails and remove duplicates
       const emailSet = new Set();

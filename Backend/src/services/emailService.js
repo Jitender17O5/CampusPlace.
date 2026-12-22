@@ -129,11 +129,11 @@ const sendNewJobEmail = async (email, job) => {
 
   const deadline = job.deadline
     ? new Date(job.deadline).toLocaleDateString("en-IN", {
-        day: "2-digit",
-        month: "short",
-        year: "numeric",
-        timeZone: "Asia/Kolkata",
-      })
+      day: "2-digit",
+      month: "short",
+      year: "numeric",
+      timeZone: "Asia/Kolkata",
+    })
     : "Please check the job details";
 
   const safeDeadline = escapeHtml(deadline);
@@ -299,7 +299,31 @@ CampusPlace Team`,
     `
   });
 };
+// ========== STUDENT WELCOME EMAIL ==========
 
+const sendStudentWelcomeEmail = async (student) => {
+  return sendEmail({
+    to: student.collegeEmail,
+    subject: "Welcome to CampusPlace!",
+
+    text: `Dear ${student.fullName},
+
+Congratulations! Your CampusPlace account has been successfully created.
+
+Welcome to CampusPlace!
+
+You can now:
+- Explore the latest job opportunities.
+- Apply for internships and placements.
+- Upload and manage your resume.
+- Track your job applications.
+
+We wish you success in your career journey.
+
+Regards,
+CampusPlace Team`
+  });
+};
 module.exports = {
   sendEmail,
   sendVerificationEmail,
@@ -307,5 +331,6 @@ module.exports = {
   sendRecruiterApprovedEmail,
   sendRecruiterRejectedEmail,
   sendNewJobEmail,
-  sendPasswordResetOtpEmail
+  sendPasswordResetOtpEmail,
+  sendStudentWelcomeEmail
 };

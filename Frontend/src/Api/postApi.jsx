@@ -3,7 +3,7 @@
 import axios from "axios";
 
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || "http://localhost:5000",
+  baseURL: "http://localhost:5000",
 });
 
 // Automatically attach JWT based on API endpoint
@@ -307,5 +307,12 @@ export const verifyPasswordResetOtp = (data) => {
 // Step 3: Reset password
 export const resetPassword = (data) => {
   return api.post("/api/password/reset", data);
+};
+
+
+// ============ NEWSLETTER API ============
+
+export const subscribeNewsletter = (email) => {
+  return api.post("/api/newsletter/subscribe", { email });
 };
 export default api;

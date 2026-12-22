@@ -25,6 +25,7 @@ import { Contact } from "./pages/Contact";
 
 import { Jobs } from "./pages/Jobs";
 import { JobDetails } from "./pages/Jobs/JobDetails";
+import { EditJob } from "./pages/Recruiter/EditJob";
 
 import { ToastContainer } from "react-toastify";
 
@@ -168,6 +169,7 @@ function App() {
             <Route path="post-job" element={<PostJob />} />
             {/* <Route path="post-job" element={<PostJob />} /> */}
             <Route path="manage-jobs" element={<ManageJobs />} />
+            <Route path="edit-job/:id" element={<EditJob />} />
             <Route path="applicants" element={<Applicants />} />
             <Route path="company-profile" element={<CompanyProfile />} />
           </Route>

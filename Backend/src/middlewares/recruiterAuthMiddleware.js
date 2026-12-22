@@ -57,16 +57,16 @@ const recruiterAuthMiddleware = async (req, res, next) => {
 
     // ========== CHECK ADMIN APPROVAL ==========
 
-    if (recruiter.approvalStatus !== "approved") {
-      return res.status(403).json({
-        success: false,
-        approvalStatus: recruiter.approvalStatus || "pending",
-        message:
-          recruiter.approvalStatus === "rejected"
-            ? "Your registration request has been rejected by the Admin."
-            : "Your account is pending Admin approval. Please wait until your registration is approved."
-      });
-    }
+    // if (recruiter.approvalStatus !== "approved") {
+    //   return res.status(403).json({
+    //     success: false,
+    //     approvalStatus: recruiter.approvalStatus || "pending",
+    //     message:
+    //       recruiter.approvalStatus === "rejected"
+    //         ? "Your registration request has been rejected by the Admin."
+    //         : "Your account is pending Admin approval. Please wait until your registration is approved."
+    //   });
+    // }
 
 
     // 6. Attach recruiter to request
